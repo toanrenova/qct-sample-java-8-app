@@ -9,6 +9,7 @@
         <java.version>25</java.version>
         <maven.compiler.release>25</maven.compiler.release>
         <groovy.version>5.0.4</groovy.version>
+        <spring-framework.version>6.2.17</spring-framework.version>
     </properties>
     <parent>
         <groupId>org.springframework.boot</groupId>
@@ -42,6 +43,16 @@
                         </goals>
                     </execution>
                 </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <includes>
+                        <include>**/*Test.*</include>
+                        <include>**/*Spec.*</include>
+                    </includes>
+                </configuration>
             </plugin>
         </plugins>
     </build>
